@@ -6,7 +6,7 @@
 /*   By: kaidda-s <kaidda-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/16 23:20:52 by kaidda-s          #+#    #+#             */
-/*   Updated: 2026/06/24 22:01:43 by kaidda-s         ###   ########.fr       */
+/*   Updated: 2026/08/18 00:01:24 by kaidda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,17 @@ int main()
             break;
         }
         if (command == "ADD")
+        {
             phonebook.add_contact();
+            if (std::cin.eof())
+                break;
+        }
         else if (command == "SEARCH")
+        {
             phonebook.search_contact();
+            if (std::cin.eof())
+                break;
+        }
         else if (command == "EXIT")
             break;
         else

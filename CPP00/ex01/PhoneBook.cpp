@@ -6,7 +6,7 @@
 /*   By: kaidda-s <kaidda-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 15:09:08 by kaidda-s          #+#    #+#             */
-/*   Updated: 2026/06/24 22:16:56 by kaidda-s         ###   ########.fr       */
+/*   Updated: 2026/08/17 23:55:55 by kaidda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,27 +28,32 @@ static std::string get_empty_str(const std::string& str)
         std::cout << str;
         std::getline(std::cin, value);
     }
-    while (value.empty());
-    return (value);
+    while (value.empty() && !std::cin.eof());
+        return (value);
 }
 
 void PhoneBook::add_contact(void)
 {
     std::string first_name = get_empty_str("Enter first name: ");
     contacts[index_add].set_first_name(first_name);
-    
+    if (std::cin.eof())
+        return;
     std::string last_name = get_empty_str("Enter last name: ");
     contacts[index_add].set_last_name(last_name);
-
+    if (std::cin.eof())
+        return;
     std::string nick_name = get_empty_str("Enter nickname: ");
     contacts[index_add].set_nick_name(nick_name);
-    
+    if (std::cin.eof())
+        return;
     std::string phone_number = get_empty_str("Enter phone number: ");
     contacts[index_add].set_phone_number(phone_number);
-    
+    if (std::cin.eof())
+        return;
     std::string darkest_secret = get_empty_str("Enter darkest secret: ");
     contacts[index_add].set_darkest_secret(darkest_secret);
-    
+    if (std::cin.eof())
+        return;
     if(contact_count < 8)
         contact_count++;
     index_add = (index_add + 1) % 8;
@@ -99,8 +104,14 @@ void PhoneBook::search_contact(void)
 
     std::cout << "Enter the index of the contact to view: ";
     std::cin >> index;
+    
+    if (std::cin.eof())
+    {
+        std::cout << std::endl;
+        return;
+    }
+    
     std::cin.ignore();
-
     if (std::cin.fail())
     {
         std::cin.clear();
