@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Zombie.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kaidda-s <kaidda-s@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: kaidda-s <kaidda-s@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/04 19:28:42 by kaidda-s          #+#    #+#             */
-/*   Updated: 2026/07/04 21:47:08 by kaidda-s         ###   ########.fr       */
+/*   Updated: 2026/08/25 15:38:37 by kaidda-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,12 @@ class Zombie
         std::string name;
     public:
         Zombie();
-        Zombie(std::string name);
+        Zombie(const std::string &name);
         ~Zombie();
         void announce(void);
 };
+
+Zombie *newZombie(std::string name);
+void randomChump(std::string name);
 
 #endif
